@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <meta
+      name="description"
+      content="Explore product details at GAZI ENTERPRISE. Contact us for price and availability."
+    />
+
+    <title>Product Details | GAZI ENTERPRISE</title>
+
+    <link rel="icon" type="image/png" href="images/favicon.png" />
+
+    <link rel="stylesheet" href="css/style.css" />
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    />
+  </head>
+
+  <body>
+    <!-- PRODUCT DETAILS PAGE START -->
+
+    <section class="product-details-section">
+      <div class="container">
+        <!-- Back Button -->
+        <a href="index.html#products" class="back-to-products">
+          <i class="fas fa-arrow-left"></i>
+          Back to Products
+        </a>
+
+        <!-- Product Details -->
+        <div class="product-details-container">
+          <!-- Product Image -->
+          <div class="product-details-image neu-raised">
+            <img id="detailImage" src="" alt="Product Image" />
+          </div>
+
+          <!-- Product Information -->
+          <div class="product-details-info">
+            <span id="detailCategory" class="product-category">
+              Product Category
+            </span>
+
+            <h1 id="detailName">Product Name</h1>
+
+            <p id="detailDescription">Product description will appear here.</p>
+
+            <!-- Product Specifications -->
+            <div class="product-specifications">
+              <h2>Specifications</h2>
+
+              <div id="detailSpecifications"></div>
+            </div>
+
+            <div class="product-details-divider"></div>
+
+            <div class="product-availability">
+              <i class="fas fa-check-circle"></i>
+              Contact us for price and availability
+            </div>
+
+            <!-- WhatsApp Button -->
+            <a href="#" id="detailWhatsApp" class="btn-primary">
+              <i class="fab fa-whatsapp"></i>
+              Inquire on WhatsApp
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRODUCT DETAILS PAGE END -->
+
+    <script src="js/product-details.js"></script>
+  </body>
+</html>
