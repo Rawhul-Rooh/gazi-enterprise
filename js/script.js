@@ -51,78 +51,6 @@ if (currentYear) {
 
 
 
-
-// =================================
-// LANGUAGE SWITCHER
-// =================================
-
-// const languageBtn = document.getElementById("languageBtn");
-
-// const translations = {
-
-//     en: {
-//         brandTagline: "ACCESSORIES & GADGETS",
-//         home: "Home",
-//         products: "Products",
-//         servicing: "Servicing",
-//         about: "About",
-//         contact: "Contact",
-
-//         heroLabel: "YOUR ONE-STOP TECH DESTINATION",
-//         heroTitle: 'Everything Your Phone <span>Needs.</span>',
-//         heroDescription:
-//             "Discover quality mobile accessories, the latest gadgets and reliable mobile servicing — all in one place at GAZI ENTERPRISE.",
-
-//         exploreProducts: 'Explore Products <span>→</span>',
-//         ourServices: "Our Services",
-//         qualityProducts: "Quality Products",
-//         customerSupport: "Customer Support"
-//     },
-
-//     bn: {
-//         brandTagline: "মোবাইল এক্সেসরিজ ও গ্যাজেট",
-//         home: "হোম",
-//         products: "পণ্যসমূহ",
-//         servicing: "মোবাইল সার্ভিসিং",
-//         about: "আমাদের সম্পর্কে",
-//         contact: "যোগাযোগ",
-
-//         heroLabel: "আপনার প্রযুক্তির নির্ভরযোগ্য ঠিকানা",
-//         heroTitle: 'আপনার ফোনের <span>সব প্রয়োজন।</span>',
-//         heroDescription:
-//             "মানসম্মত মোবাইল এক্সেসরিজ, আধুনিক গ্যাজেট এবং নির্ভরযোগ্য মোবাইল সার্ভিসিং — সবকিছু একসাথে GAZI ENTERPRISE-এ।",
-
-//         exploreProducts: 'পণ্য দেখুন <span>→</span>',
-//         ourServices: "আমাদের সেবাসমূহ",
-//         qualityProducts: "মানসম্মত পণ্য",
-//         customerSupport: "গ্রাহক সহায়তা"
-//     }
-
-// };
-
-// let currentLanguage = "en";
-
-// languageBtn.addEventListener("click", () => {
-
-//     currentLanguage = currentLanguage === "en" ? "bn" : "en";
-
-//     document.querySelectorAll("[data-i18n]").forEach(element => {
-
-//         const key = element.dataset.i18n;
-
-//         element.innerHTML = translations[currentLanguage][key];
-
-//     });
-
-//     document.documentElement.lang = currentLanguage;
-
-//     languageBtn.textContent =
-//         currentLanguage === "en" ? "বাংলা" : "English";
-
-// });
-
-
-
 // =================================
 // PRODUCT WHATSAPP IMAGE + INQUIRY
 // =================================
@@ -161,61 +89,17 @@ productCards.forEach(card => {
     inquiryButton.target = "_blank";
     inquiryButton.rel = "noopener noreferrer";
 
-    // Share product image and details
-    inquiryButton.addEventListener("click", async (event) => {
+   
+// Send product details directly to WhatsApp
+inquiryButton.addEventListener("click", (event) => {
 
-        event.preventDefault();
+    event.preventDefault();
 
-        try {
-
-            const response = await fetch(imageURL);
-
-            if (!response.ok) {
-                throw new Error("Could not load product image");
-            }
-
-            const imageBlob = await response.blob();
-
-            const imageFile = new File(
-                [imageBlob],
-                `${productName.replace(/\s+/g, "-")}.jpg`,
-                { type: imageBlob.type || "image/jpeg" }
-            );
-
-            if (
-                navigator.canShare &&
-                navigator.canShare({ files: [imageFile] })
-            ) {
-
-                await navigator.share({
-                    files: [imageFile],
-                    title: productName,
-                    text: message
-                });
-
-            } else {
-
-                window.open(whatsappURL, "_blank");
-
-            }
-
-        } catch (error) {
-
-            if (error.name === "AbortError") {
-                return;
-            }
-
-            console.error("Product sharing failed:", error);
-
-            window.open(whatsappURL, "_blank");
-
-        }
-
-    });
+    window.open(whatsappURL, "_blank");
 
 });
 
-
+});
 
 // =================================
 // PRODUCT SEARCH & CATEGORY FILTER
